@@ -39,22 +39,22 @@ export function App() {
     setSelectedMovie(movie);
   };
   const closeModal = () => {
-  setSelectedMovie(null);
-};
+    setSelectedMovie(null);
+  };
 
   return (
     <div className={styles.app}>
       <SearchBar onSubmit={searchMovies} />
-<main className={styles.container}>
-  {isLoading && <Loader />}
-  {isError && <ErrorMessage />}
-  {movies.length > 0 && (
-    <MovieGrid movies={movies} onSelect={selectMovie} />
-  )}
-</main>
+      <main className={styles.container}>
+        {isLoading && <Loader />}
+        {isError && <ErrorMessage />}
+        {movies.length > 0 && (
+          <MovieGrid movies={movies} onSelect={selectMovie} />
+        )}
+      </main>
       {selectedMovie !== null && (
-  <MovieModal movie={selectedMovie} onClose={closeModal} />
-)}
+        <MovieModal movie={selectedMovie} onClose={closeModal} />
+      )}
       <Toaster />
     </div>
   );
